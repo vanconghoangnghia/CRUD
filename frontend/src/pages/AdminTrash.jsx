@@ -62,7 +62,7 @@ const AdminTrash = () => {
   return (
     <div className="list-container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-        <h1>🗑️ Thùng Rác ({totalDeleted})</h1>
+        <h1>Thùng Rác ({totalDeleted})</h1>
         <button className="btn-add" onClick={loadTrashData}>
           ↻ Làm Mới
         </button>
@@ -98,7 +98,7 @@ const AdminTrash = () => {
                             onClick={() => handleRestore(user, 'user')}
                             style={{ background: 'linear-gradient(135deg, #10b981, #06b6d4)' }}
                           >
-                            🔄 Khôi Phục
+                            Khôi Phục
                           </button>
                         </td>
                       </tr>

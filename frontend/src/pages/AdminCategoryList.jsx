@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { adminCategoryService } from '../services/api';
 import { showToast } from '../utils/toast';
 import Modal from '../components/Modal';
-import './UserList.css';
+import './UserList.css';  // giữ nguyên import như cũ
 
 const AdminCategoryList = () => {
   const [categories, setCategories] = useState([]);
@@ -39,13 +39,13 @@ const AdminCategoryList = () => {
   };
 
   const handleOpenCreateForm = () => {
-    setFormData({ name: '', status: true });
+    setFormData({ name: '' });
     setIsEditMode(false);
     setIsFormModalOpen(true);
   };
 
   const handleOpenEditForm = (category) => {
-    setFormData({ name: category.name, status: category.status });
+    setFormData({ name: category.name });
     setSelectedCategory(category);
     setIsEditMode(true);
     setIsFormModalOpen(true);
@@ -54,7 +54,7 @@ const AdminCategoryList = () => {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     
-    if (!formData.name) {
+    if (!formData.name.trim()) {
       showToast.error('Vui lòng nhập tên danh mục');
       return;
     }
@@ -62,10 +62,10 @@ const AdminCategoryList = () => {
     try {
       if (isEditMode) {
         await adminCategoryService.updateCategory(selectedCategory._id, formData);
-        showToast.success('Cập nhật danh mục thành công');
+        showToast.success('Cập nhật danh mục thành công!');
       } else {
         await adminCategoryService.createCategory(formData);
-        showToast.success('Tạo danh mục thành công');
+        showToast.success('Tạo danh mục thành công!');
       }
       setIsFormModalOpen(false);
       await loadCategories();
@@ -83,7 +83,7 @@ const AdminCategoryList = () => {
     if (!categoryForConfirm) return;
     try {
       await adminCategoryService.toggleCategoryStatus(categoryForConfirm._id);
-      showToast.success('Cập nhật trạng thái thành công');
+      showToast.success('Cập nhật trạng thái thành công!');
       setIsConfirmModalOpen(false);
       await loadCategories();
     } catch (error) {
@@ -100,7 +100,7 @@ const AdminCategoryList = () => {
     if (!categoryForDelete) return;
     try {
       await adminCategoryService.deleteCategory(categoryForDelete._id);
-      showToast.success('Xóa danh mục thành công');
+      showToast.success('Xóa danh mục thành công!');
       setIsDeleteConfirmModalOpen(false);
       await loadCategories();
     } catch (error) {
@@ -109,20 +109,20 @@ const AdminCategoryList = () => {
   };
 
   if (loading) {
-    return <div className="loader">Đang tải...</div>;
+    return <div className="loader">ĐANG TẢI DANH MỤC...</div>;
   }
 
   return (
     <div className="list-container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-        <h1>Quản Lý Danh Mục</h1>
+        <h1>QUẢN LÝ DANH MỤC</h1>
         <button className="btn-add" onClick={handleOpenCreateForm}>
-          Thêm Danh Mục
+          + THÊM DANH MỤC MỚI
         </button>
       </div>
 
       {categories.length === 0 ? (
-        <p className="no-data">Không có danh mục nào</p>
+        <p className="no-data">Chưa có danh mục nào trong hệ thống</p>
       ) : (
         <div className="table-wrapper">
           <table className="table">
@@ -137,44 +137,48 @@ const AdminCategoryList = () => {
               </tr>
             </thead>
             <tbody>
-              {categories.map((category) => (
-                <tr key={category._id}>
-                  <td>{category.name}</td>
-                  <td>{category.slug}</td>
+              {categories.map((cat) => (
+                <tr key={cat._id}>
+                  <td>{cat.name}</td>
+                  <td>{cat.slug || '—'}</td>
                   <td>
-                    <span style={{
-                      color: category.status ? 'green' : 'red',
-                      fontWeight: 'bold'
+                    <span style={{ 
+                      padding: '6px 12px', 
+                      borderRadius: '8px', 
+                      background: cat.status ? 'rgba(0,240,255,0.15)' : 'rgba(255,45,149,0.15)',
+                      color: cat.status ? '#00f0ff' : '#ff2d95',
+                      fontWeight: 'bold',
+                      boxShadow: cat.status ? '0 0 10px rgba(0,240,255,0.4)' : '0 0 10px rgba(255,45,149,0.4)'
                     }}>
-                      {category.status ? 'Hoạt Động' : 'Không Hoạt Động'}
+                      {cat.status ? 'HOẠT ĐỘNG' : 'ẨN'}
                     </span>
                   </td>
-                  <td>{category.created_by?.uname}</td>
-                  <td>{new Date(category.created_at).toLocaleDateString('vi-VN')}</td>
+                  <td>{cat.created_by?.uname || '—'}</td>
+                  <td>{new Date(cat.created_at).toLocaleDateString('vi-VN')}</td>
                   <td>
                     <button 
-                      className="btn-view"
-                      onClick={() => handleViewDetail(category)}
+                      className="btn-view" 
+                      onClick={() => handleViewDetail(cat)}
                     >
-                      Xem
+                      XEM
                     </button>
                     <button 
-                      className="btn-edit"
-                      onClick={() => handleOpenEditForm(category)}
+                      className="btn-edit" 
+                      onClick={() => handleOpenEditForm(cat)}
                     >
-                      Sửa
+                      SỬA
                     </button>
                     <button 
-                      className="btn-toggle"
-                      onClick={() => handleToggleStatus(category)}
+                      className="btn-toggle" 
+                      onClick={() => handleToggleStatus(cat)}
                     >
-                      {category.status ? 'Ẩn' : 'Hiện'}
+                      {cat.status ? 'ẨN' : 'HIỆN'}
                     </button>
                     <button 
-                      className="btn-delete"
-                      onClick={() => handleDelete(category)}
+                      className="btn-delete" 
+                      onClick={() => handleDelete(cat)}
                     >
-                      Xóa
+                      XÓA
                     </button>
                   </td>
                 </tr>
@@ -184,18 +188,17 @@ const AdminCategoryList = () => {
         </div>
       )}
 
-      {/* Detail Modal */}
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title="Chi Tiết Danh Mục"
+        title="CHI TIẾT DANH MỤC"
       >
         {selectedCategory && (
-          <div className="category-detail">
+          <div className="user-detail">  {/* dùng class cũ để tái sử dụng style */}
             <p><strong>Tên:</strong> {selectedCategory.name}</p>
-            <p><strong>Slug:</strong> {selectedCategory.slug}</p>
-            <p><strong>Trạng Thái:</strong> {selectedCategory.status ? 'Hoạt Động' : 'Không Hoạt Động'}</p>
-            <p><strong>Người Tạo:</strong> {selectedCategory.created_by?.uname}</p>
+            <p><strong>Slug:</strong> {selectedCategory.slug || '—'}</p>
+            <p><strong>Trạng Thái:</strong> {selectedCategory.status ? 'Hoạt Động' : 'Ẩn'}</p>
+            <p><strong>Người Tạo:</strong> {selectedCategory.created_by?.uname || '—'}</p>
             <p><strong>Ngày Tạo:</strong> {new Date(selectedCategory.created_at).toLocaleDateString('vi-VN')}</p>
           </div>
         )}
@@ -205,7 +208,7 @@ const AdminCategoryList = () => {
       <Modal
         isOpen={isFormModalOpen}
         onClose={() => setIsFormModalOpen(false)}
-        title={isEditMode ? 'Sửa Danh Mục' : 'Thêm Danh Mục'}
+        title={isEditMode ? 'SỬA DANH MỤC' : 'THÊM DANH MỤC'}
       >
         <form onSubmit={handleFormSubmit}>
           <div className="form-group">
@@ -215,28 +218,8 @@ const AdminCategoryList = () => {
               id="name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Nhập tên danh mục"
+              placeholder="Nhập tên danh mục..."
             />
-          </div>
-
-          <div className="form-group">
-            <label>Trạng Thái Hiển Thị</label>
-            <div className="status-toggle">
-              <button
-                type="button"
-                className={`status-btn ${formData.status ? 'active' : ''}`}
-                onClick={() => setFormData({ ...formData, status: true })}
-              >
-                ✓ Hiển Thị
-              </button>
-              <button
-                type="button"
-                className={`status-btn ${!formData.status ? 'active' : ''}`}
-                onClick={() => setFormData({ ...formData, status: false })}
-              >
-                ✕ Ẩn
-              </button>
-            </div>
           </div>
 
           <div className="form-actions">
@@ -245,25 +228,25 @@ const AdminCategoryList = () => {
               className="btn-cancel"
               onClick={() => setIsFormModalOpen(false)}
             >
-              Hủy
+              HỦY
             </button>
             <button type="submit" className="btn-submit">
-              {isEditMode ? 'Cập Nhật' : 'Thêm'}
+              {isEditMode ? 'CẬP NHẬT' : 'THÊM MỚI'}
             </button>
           </div>
         </form>
       </Modal>
 
-      {/* Confirmation Modal */}
+      {/* Confirmation Modal cho toggle trạng thái */}
       <Modal
         isOpen={isConfirmModalOpen}
         onClose={() => setIsConfirmModalOpen(false)}
-        title="Xác Nhận Hiển Thị Danh Mục"
+        title="XÁC NHẬN THAY ĐỔI TRẠNG THÁI"
       >
         {categoryForConfirm && (
           <div className="confirmation-container">
             <p className="confirmation-text">
-              Bạn có chắc muốn <strong>{categoryForConfirm.status ? 'ẨN' : 'HIỆN'}</strong> danh mục <strong>"{categoryForConfirm.name}"</strong> không?
+              Bạn có chắc muốn <strong>{categoryForConfirm.status ? 'ẨN' : 'HIỂN THỊ'}</strong> danh mục <strong>"{categoryForConfirm.name}"</strong> không?
             </p>
             <div className="form-actions">
               <button
@@ -271,14 +254,14 @@ const AdminCategoryList = () => {
                 className="btn-cancel"
                 onClick={() => setIsConfirmModalOpen(false)}
               >
-                Hủy
+                HỦY
               </button>
               <button
                 type="button"
                 className="btn-submit"
                 onClick={handleConfirmToggle}
               >
-                {categoryForConfirm.status ? 'Ẩn' : 'Hiện'}
+                {categoryForConfirm.status ? 'ẨN NGAY' : 'HIỂN NGAY'}
               </button>
             </div>
           </div>
@@ -289,12 +272,12 @@ const AdminCategoryList = () => {
       <Modal
         isOpen={isDeleteConfirmModalOpen}
         onClose={() => setIsDeleteConfirmModalOpen(false)}
-        title="Xác Nhận Xóa Danh Mục"
+        title="XÁC NHẬN XÓA DANH MỤC"
       >
         {categoryForDelete && (
           <div className="confirmation-container">
             <p className="confirmation-text">
-              Bạn có chắc muốn <strong>XÓA</strong> danh mục <strong>"{categoryForDelete.name}"</strong> không?
+              Bạn có chắc muốn <strong>XÓA VĨNH VIỄN</strong> danh mục <strong>"{categoryForDelete.name}"</strong> không?
             </p>
             <div className="form-actions">
               <button
@@ -302,14 +285,14 @@ const AdminCategoryList = () => {
                 className="btn-cancel"
                 onClick={() => setIsDeleteConfirmModalOpen(false)}
               >
-                Hủy
+                HỦY
               </button>
               <button
                 type="button"
                 className="btn-submit"
                 onClick={handleConfirmDelete}
               >
-                Xóa
+                XÓA NGAY
               </button>
             </div>
           </div>

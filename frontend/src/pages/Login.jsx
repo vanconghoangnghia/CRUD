@@ -7,6 +7,7 @@ import './Login.css';
 const Login = ({ onLoginSuccess }) => {
   const [uname, setUname] = useState('');
   const [pass, setPass] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -26,7 +27,7 @@ const Login = ({ onLoginSuccess }) => {
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
 
-      showToast.success('Đăng nhập thành công');
+      showToast.success('Đăng nhập thành công!');
       onLoginSuccess();
       navigate('/admin/users');
     } catch (error) {
@@ -39,30 +40,44 @@ const Login = ({ onLoginSuccess }) => {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1>Đăng Nhập</h1>
+        <h1>ĐĂNG NHẬP</h1>
+        
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="uname">Tên Đăng Nhập</label>
             <input
               type="text"
               id="uname"
+              className="neon-input"
               value={uname}
               onChange={(e) => setUname(e.target.value)}
-              placeholder="Nhập tên đăng nhập"
+              placeholder="Nhập username..."
               disabled={loading}
+              autoFocus
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-group password-group">
             <label htmlFor="pass">Mật Khẩu</label>
-            <input
-              type="password"
-              id="pass"
-              value={pass}
-              onChange={(e) => setPass(e.target.value)}
-              placeholder="Nhập mật khẩu"
-              disabled={loading}
-            />
+            <div className="password-wrapper">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                id="pass"
+                className="neon-input"
+                value={pass}
+                onChange={(e) => setPass(e.target.value)}
+                placeholder="Nhập mật khẩu..."
+                disabled={loading}
+              />
+              <button
+                type="button"
+                className="toggle-password"
+                onClick={() => setShowPassword(!showPassword)}
+                disabled={loading}
+              >
+                {showPassword ? '🙈' : '👁️'}
+              </button>
+            </div>
           </div>
 
           <button 
@@ -70,12 +85,18 @@ const Login = ({ onLoginSuccess }) => {
             className="btn-login"
             disabled={loading}
           >
-            {loading ? 'Đang đăng nhập...' : 'Đăng Nhập'}
+            {loading ? (
+              <>
+                <span className="spinner"></span> ĐANG XỬ LÝ...
+              </>
+            ) : (
+              'ĐĂNG NHẬP'
+            )}
           </button>
         </form>
 
         <p className="demo-text">
-          Demo tài khoản: admin/123456
+          Nghia - 22687851
         </p>
       </div>
     </div>

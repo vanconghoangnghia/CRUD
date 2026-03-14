@@ -1,117 +1,188 @@
+/* Navbar.css - Cyberpunk Neon Glassmorphism Edition */
+
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-purple: #ff00ff;
+  --neon-pink: #ff2d95;
+  --glass-bg: rgba(20, 25, 45, 0.35);
+  --glass-border: rgba(0, 240, 255, 0.25);
+  --text-main: #f0f9ff;
+  --glow-cyan: 0 0 15px rgba(0, 240, 255, 0.7);
+  --glow-purple: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
 .navbar {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-color) 100%);
-  padding: 1rem 0;
-  color: white;
-  box-shadow: var(--shadow-sm);
   position: sticky;
   top: 0;
-  z-index: 100;
-  backdrop-filter: blur(10px);
-  background-color: rgba(79, 70, 229, 0.95);
+  z-index: 1000;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  padding: 1.2rem 0;
 }
 
 .navbar-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 2.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 
+/* Brand with neon glow */
 .navbar-brand {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: white;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
   text-decoration: none;
-  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: all 0.3s;
+  gap: 12px;
+  transition: all 0.4s;
+  position: relative;
 }
 
 .navbar-brand:hover {
-  transform: scale(1.05);
-  opacity: 0.9;
+  transform: scale(1.08);
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.9), 0 0 50px rgba(255, 0, 255, 0.5);
 }
 
 .navbar-brand::before {
-  content: '📊';
-  font-size: 1.8rem;
+  content: '⚡';  /* Neon bolt icon */
+  font-size: 2rem;
+  filter: drop-shadow(0 0 10px var(--neon-cyan));
 }
 
+/* Menu items with neon underline + glow */
 .navbar-menu {
   display: flex;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: center;
   flex: 1;
+  justify-content: flex-end;
 }
 
-.navbar-menu a {
-  color: white;
+.navbar-menu a,
+.navbar-menu button {
+  color: var(--text-main);
   text-decoration: none;
-  transition: all 0.3s;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 1.05rem;
   position: relative;
-  padding: 0.5rem 0;
+  padding: 0.6rem 0;
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
-.navbar-menu a::after {
+.navbar-menu a::after,
+.navbar-menu button::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 0;
+  left: 50%;
   width: 0;
-  height: 2px;
-  background: white;
-  transition: width 0.3s;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  transition: all 0.4s ease;
+  transform: translateX(-50%);
+  box-shadow: var(--glow-cyan);
+}
+
+.navbar-menu a:hover::after,
+.navbar-menu button:hover::after {
+  width: 100%;
+  left: 0;
+  transform: translateX(0);
 }
 
 .navbar-menu a:hover,
-.navbar-menu a:hover::after {
-  color: #ffd700;
-  width: 100%;
+.navbar-menu button:hover {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 15px var(--neon-cyan);
 }
 
+/* Welcome text with gradient */
+.welcome-text {
+  color: var(--text-main);
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+}
+
+/* Logout button neon pulse */
 .btn-logout {
-  background-color: var(--danger-color);
-  color: white;
+  padding: 12px 28px;
+  background: linear-gradient(90deg, var(--neon-pink), #ff0055);
+  color: #000;
+  font-weight: 700;
   border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s;
-  box-shadow: var(--shadow-sm);
-  margin-left: auto;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(255, 45, 149, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-logout::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.btn-logout:hover::before {
+  opacity: 1;
 }
 
 .btn-logout:hover {
-  background-color: #dc2626;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 45, 149, 0.9);
 }
 
+/* Responsive */
 @media (max-width: 768px) {
   .navbar-container {
-    padding: 0 1rem;
-    flex-wrap: wrap;
+    padding: 1rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .navbar-menu {
-    gap: 1rem;
+    flex-direction: column;
     width: 100%;
+    gap: 1.2rem;
     margin-top: 1rem;
-    flex-wrap: wrap;
+  }
+
+  .navbar-menu a,
+  .navbar-menu button {
+    width: 100%;
+    text-align: center;
   }
 
   .btn-logout {
-    margin-left: 0;
     width: 100%;
   }
 }
